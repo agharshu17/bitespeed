@@ -44,13 +44,13 @@ textarea{flex:1;background:#000;color:#fff;border:1px solid #444;border-radius:1
 <div id="editor" class="sheet" hidden><textarea id="src" aria-label="Your script"></textarea><button id="done" class="main">Done</button></div>
 <div id="review" class="sheet" hidden><video id="play" controls playsinline></video><div id="note" class="row"></div><button id="save" class="main">Save video</button><button id="back">Back (discards this take)</button></div>
 <script>
-const DEFAULT="Your phone has a ridiculous number of apps.\n\nOne for food, one for tickets, one for your calendar, and three you forgot you downloaded.\n\nBut what if one AI could work across all of them?\n\nMeet Muse, Meta's personal AI agent.\n\nAnd no, it's not another chatbot waiting for you to ask the capital of France.\n\nYou can ask it to research a trip, organise your schedule, compare options while you shop, or manage your emails.\n\nIt doesn't just answer. It gets things done, using websites and your connected apps, step by step.\n\nAnd it checks with you before sending an email or buying anything.\n\nWe're moving from ten apps for one task to one AI that handles it for us.\n\nHonestly, I'd let it run my whole life. I just don't think it deserves that kind of punishment.";
+const DEFAULT="Your phone has a ridiculous number of apps.\n\nOne for food, one for tickets, one for your calendar, and three you forgot you downloaded.\n\nBut what if one AI could work across all of them?\n\nMeet Muse, Meta's personal AI agent.\n\nAnd no, it's not another chatbot waiting for you to ask the capital of France.\n\nYou can ask it to research a trip, organise your schedule, compare options while you shop, or manage your emails.\n\nIt doesn't just answer. It gets things done, using websites and your connected apps, step by step.\n\nAnd it checks with you before sending an email or buying anything.\n\nWe're moving from ten apps for one task to one AI that handles it for us.\n\nWhich means some of those apps might finally have to go.\n\nSo, which app are you deleting first? Tell me in the comments.";
 const $=id=>document.getElementById(id),view=$('view'),text=$('text'),cam=$('cam');
-let s={wpm:140,fs:30,script:DEFAULT,v:2};
+let s={wpm:140,fs:30,script:DEFAULT,v:3};
 try{Object.assign(s,JSON.parse(localStorage.getItem('tpc')||'{}'))}catch(e){}
 // A new built-in script replaces the one saved on this device, once.
-if(!localStorage_v2()){s.script=DEFAULT;s.wpm=140;s.v=2}
-function localStorage_v2(){try{return JSON.parse(localStorage.getItem('tpc')||'{}').v===2}catch(e){return false}}
+if(!localStorage_v2()){s.script=DEFAULT;s.wpm=140;s.v=3}
+function localStorage_v2(){try{return JSON.parse(localStorage.getItem('tpc')||'{}').v===3}catch(e){return false}}
 let stream=null,facing='user',playing=false,pos=0,last=0,timer=null,recorder=null,chunks=[],blob=null,url=null,lock=null;
 const words=()=>s.script.trim().split(/\s+/).filter(Boolean).length;
 const end=()=>Math.max(0,text.scrollHeight-parseFloat(getComputedStyle(text).paddingBottom)-view.clientHeight*.3);
